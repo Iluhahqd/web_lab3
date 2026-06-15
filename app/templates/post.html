@@ -1,0 +1,51 @@
+﻿{% extends 'base.html' %}
+
+{% macro render_comment(comment, nested=False) -%}
+<div class="d-flex {{ 'ms-5 mt-3' if nested else 'mt-4' }}">
+  <div class="flex-shrink-0">
+    <span class="comment-avatar"></span>
+  </div>
+  <div class="ms-3">
+    <h6 class="mb-1 fw-bold">{{ comment.author }}</h6>
+    <p class="mb-0">{{ comment.text }}</p>
+  </div>
+</div>
+{%- endmacro %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-9">
+    <h1 class="mt-4 mb-2">{{ post.title }}</h1>
+    <p class="text-muted mb-3">{{ post.author }}, {{ post.date.strftime('%d.%m.%Y') }}</p>
+
+    <img
+      class="img-fluid rounded mb-4 w-100"
+      src="{{ url_for('static', filename='images/' + post.image_id) }}"
+      alt="Изображение поста"
+    >
+
+    <p class="mb-4 post-text">{{ post.text }}</p>
+
+    <div class="card mb-4">
+      <div class="card-header">Оставьте комментарий</div>
+      <div class="card-body">
+        <form action="#" method="post">
+          <div class="mb-3">
+            <textarea class="form-control" rows="3"></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">Отправить</button>
+        </form>
+      </div>
+    </div>
+
+    {% for comment in post.comments %}
+      {{ render_comment(comment) }}
+      {% if comment.replies %}
+        {% for reply in comment.replies %}
+          {{ render_comment(reply, nested=True) }}
+        {% endfor %}
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

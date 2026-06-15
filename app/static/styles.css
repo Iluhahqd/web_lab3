@@ -1,0 +1,28 @@
+body {
+    font-size: 1.1rem;
+}
+
+.avatar {
+    max-width: 100%;
+}
+
+.post-text {
+    text-align: justify;
+}
+
+.comment-avatar {
+    display: inline-block;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: #d9d9d9;
+}
+
+.card {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.table td,
+.table th {
+    vertical-align: middle;
+}
